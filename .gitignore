@@ -1,0 +1,83 @@
+# Generated audit output
+output/
+charts/
+report.html
+generated-schema.json
+*-AUDIT-REPORT.md
+*-ACTION-PLAN.md
+FULL-AUDIT-REPORT.md
+ACTION-PLAN.md
+GEO-ANALYSIS*.md
+SCHEMA-REPORT.md
+SITEMAP-REPORT*.md
+VALIDATION-REPORT.md
+CLUSTER-REPORT*.md
+SXO-ANALYSIS*.md
+DRIFT-REPORT*.md
+DRIFT-COMPARISON*.html
+ECOMMERCE-ANALYSIS*.md
+LOCAL-SEO-ANALYSIS-*.md
+LOCAL-SEO-ANALYSIS-*.html
+MAPS-ANALYSIS-*.md
+Google-SEO-Report-*.html
+Google-SEO-Report-*.pdf
+Google-API-Setup-Guide-*.html
+cluster-map.html
+!skills/seo-cluster/templates/cluster-map.html
+
+# Secrets and credentials (NEVER commit these)
+.env
+.env.*
+*.env
+**/.env
+**/client_secret*.json
+**/service_account*.json
+**/oauth-token.json
+**/.google-token.json
+**/*credentials*.json
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# Claude Code local overrides
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+.venv/
+env/
+
+# Node
+node_modules/
+
+# SEO drift monitor baselines (SQLite)
+*.db
+
+# Scratch / temp
+*.tmp
+*.bak
+*.swp
+*.log
+*.zip
+*.tar.gz
+.planning/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.sublime-*

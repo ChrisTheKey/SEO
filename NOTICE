@@ -1,0 +1,31 @@
+Claude SEO — third-party attribution
+====================================
+
+This repository vendors the "Claude SEO" Claude Code plugin (skills, agents,
+scripts, hooks and MCP extensions).
+
+  Upstream project : Claude SEO
+  Upstream repo    : https://github.com/AgriciDaniel/claude-seo
+  Author           : AgriciDaniel (https://github.com/AgriciDaniel)
+  License          : MIT (see LICENSE)
+  Vendored version : v2.2.4
+  Vendored commit  : 09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01
+
+The MIT license text in LICENSE is the upstream license and applies to all
+vendored files (skills/, agents/, scripts/, hooks/, schema/, data/, pdf/,
+bin/, extensions/, docs/ and the .claude-plugin manifests).
+
+Local modifications made in this repository:
+
+  * .claude-plugin/marketplace.json — marketplace owner and plugin source
+    repointed at this repository so the plugin can be installed from here.
+    Plugin authorship metadata still credits AgriciDaniel.
+  * install.sh / install.ps1 / uninstall.sh — replaced with installers that
+    copy from this checkout instead of cloning the upstream repository.
+  * README.md, NOTICE, .gitignore — written for this repository.
+  * Upstream project infrastructure (CI workflows, tests, issue templates,
+    CHANGELOG, marketing assets and screenshots) is not vendored.
+
+To pull upstream updates, re-sync the vendored directories from
+https://github.com/AgriciDaniel/claude-seo and update the version and commit
+recorded above.
