@@ -440,6 +440,148 @@ E-commerce SEO covering product schema, marketplace intelligence, and pricing ga
 
 ---
 
+### `/seo mobile <url>`
+
+Dedicated mobile SEO analysis. Mobile-first indexing readiness with an emphasis on mobile/desktop content parity, the failure mode that actually costs rankings.
+
+**Examples:**
+```
+/seo mobile https://example.com
+```
+
+**What it analyzes:**
+- Mobile configuration (responsive, dynamic serving, separate m-dot URLs)
+- Content parity diff: body content, headings, title/meta, structured data, images, internal links, robots meta, canonical, hreflang
+- Mobile Core Web Vitals at the phone form factor (CrUX field data, not desktop lab data)
+- Viewport tag correctness, zoom blocking, horizontal overflow
+- Tap target sizing and body text legibility
+- Intrusive interstitials
+- Mobile CSS/JS blocked in robots.txt
+- AMP status and deprecation guidance
+
+**Note:** the Search Console Mobile Usability report and the Mobile-Friendly Test were retired on December 1, 2023. This command uses rendering, Lighthouse/PSI and CrUX instead.
+
+---
+
+### `/seo video <url>`
+
+Video SEO. Checks the separate video indexing pipeline, which has its own eligibility rules independent of web ranking.
+
+**Examples:**
+```
+/seo video https://example.com/watch/how-to-install
+```
+
+**What it analyzes:**
+- Video indexing eligibility (main content, one prominent video per page, visible on load, crawlable `contentUrl` and `thumbnailUrl`)
+- VideoObject schema: required and recommended properties, generated JSON-LD for gaps
+- Key moments via Clip vs SeekToAction
+- Thumbnail dimensions, ratio and crawlability
+- On-page transcript and caption presence and quality
+- Video sitemap coverage and consistency with on-page schema
+- YouTube vs self-hosted strategy
+
+---
+
+### `/seo voice <url|topic>`
+
+Voice search and answer-surface optimization: featured snippets, People Also Ask coverage, and answer-first formatting.
+
+**Examples:**
+```
+/seo voice https://example.com/guide
+/seo voice "how to descale a coffee machine"
+```
+
+**What it analyzes:**
+- Conversational query inventory from Search Console, PAA and autocomplete
+- Snippet opportunities: current position, current owner, snippet type, format readiness
+- Answer-first formatting per question (heading match, 40-60 word standalone answer, semantic HTML)
+- PAA coverage percentage and missing questions
+- Schema applicability, scoped honestly (speakable is news-only; FAQ rich results were retired May 7, 2026; HowTo is deprecated)
+
+---
+
+### `/seo penalty <url>`
+
+Traffic-loss and penalty diagnosis. Separates manual actions from algorithmic drops, technical losses, SERP changes and seasonality before recommending any fix.
+
+**Examples:**
+```
+/seo penalty https://example.com
+```
+
+**What it analyzes:**
+- Decline timeline at daily granularity: clicks, impressions, average position, indexed pages
+- Correlation against the confirmed Google update timeline (`claude-seo run seo_updates.py`)
+- Manual action status from Search Console, with per-type remedies
+- Technical causes ruled out with evidence (robots.txt, noindex, redirects, Googlebot blocking, 5xx)
+- Phased recovery plan with realistic timeframes
+- Reconsideration request draft, only when a manual action actually exists
+
+---
+
+### `/seo competitive <url> [competitors]`
+
+Competitive analysis: who actually outranks the site, on what, and what is winnable.
+
+**Examples:**
+```
+/seo competitive https://example.com
+/seo competitive https://example.com competitor-a.com competitor-b.com
+```
+
+**What it analyzes:**
+- True SERP competitor set by overlap score, classified as direct, SERP-only, platform or aspirational
+- Share of voice, sitewide and per topic cluster
+- Keyword gap matrix with gap type (strength, content, intent, cannibalization)
+- Content gap on contested topics (intent match, depth, evidence, freshness, format, internal links)
+- SERP feature ownership
+- Backlink gap prospect list
+- Prioritized opportunities, plus an explicit not-winnable list
+
+---
+
+### `/seo optimizer <url> [keyword]`
+
+On-page content optimizer. Scores a page against the pages that currently rank and produces a rewrite plan.
+
+**Examples:**
+```
+/seo optimizer https://example.com/guide "espresso machine maintenance"
+```
+
+**What it analyzes:**
+- Term and subtopic coverage vs the ranking corpus (TF-IDF used as a completeness proxy, never as a quota)
+- Entity coverage and target-topic salience via the Natural Language API
+- Question coverage from PAA and competitor pages
+- Heading structure and passage independence
+- Readability fit for the audience, plus filler and information density
+- Keyword placement fundamentals
+
+Never outputs a keyword count or density target.
+
+---
+
+### `/seo link-building <url|topic>`
+
+Link acquisition planning within Google's link spam policy.
+
+**Examples:**
+```
+/seo link-building https://example.com
+```
+
+**What it produces:**
+- Linkable-asset assessment (what exists, what must be built first)
+- Tactic plan: broken link building, unlinked mentions, digital PR, resource pages, expert contribution, narrow guest posting, competitor gap prospecting
+- Qualified prospect list with rejection reasons recorded
+- Outreach sequences and drafted templates
+- Anchor-text guidance and realistic yield benchmarks
+- Any requested tactics declined as policy violations, named explicitly
+
+---
+
 ### `/seo flow [stage] [url|topic]`
 
 FLOW framework integration: evidence-led prompts for the Find, Leverage, Optimize, Win, and Local stages of a content campaign.
@@ -708,6 +850,13 @@ Multi-page Lighthouse audit via Unlighthouse (extension, MIT, no API quota). **P
 | `/seo sxo <url>` | Search Experience Optimization |
 | `/seo drift baseline\|compare\|history <url>` | SEO drift monitoring |
 | `/seo ecommerce <url>` | E-commerce SEO |
+| `/seo mobile <url>` | Mobile SEO: parity, mobile CWV, viewport, AMP status |
+| `/seo video <url>` | Video SEO: eligibility, VideoObject, thumbnails, transcripts |
+| `/seo voice <url\|topic>` | Featured snippets, PAA coverage, answer formatting |
+| `/seo penalty <url>` | Traffic-loss diagnosis and recovery plan |
+| `/seo competitive <url> [competitors]` | SERP competitors, share of voice, gap matrices |
+| `/seo optimizer <url> [keyword]` | Content scoring vs ranking corpus, rewrite plan |
+| `/seo link-building <url\|topic>` | Link acquisition, prospecting, outreach |
 | `/seo hreflang [url]` | Hreflang and international SEO |
 | `/seo plan <type>` | Strategic planning by industry |
 | `/seo programmatic [url\|plan]` | Programmatic SEO analysis |

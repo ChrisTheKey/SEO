@@ -23,6 +23,18 @@ Local modifications made in this repository:
   * install.sh / install.ps1 / uninstall.sh — replaced with installers that
     copy from this checkout instead of cloning the upstream repository.
   * README.md, NOTICE, .gitignore — written for this repository.
+  * Seven additional skills and their matching sub-agents are original work
+    added in this repository, not vendored from upstream:
+      skills/seo-mobile, skills/seo-video, skills/seo-voice,
+      skills/seo-penalty, skills/seo-competitive, skills/seo-optimizer,
+      skills/seo-link-building
+      agents/seo-mobile.md, agents/seo-video.md, agents/seo-voice.md,
+      agents/seo-penalty.md, agents/seo-competitive.md,
+      agents/seo-optimizer.md, agents/seo-link-builder.md
+    They are released under the same MIT terms, Copyright (c) 2026 ChrisTheKey.
+    Registering them also required edits to skills/seo/SKILL.md,
+    skills/seo-audit/SKILL.md, docs/COMMANDS.md and the .claude-plugin
+    manifests. Preserve these files and edits when re-syncing upstream.
   * Upstream project infrastructure (CI workflows, tests, issue templates,
     CHANGELOG, marketing assets and screenshots) is not vendored.
 

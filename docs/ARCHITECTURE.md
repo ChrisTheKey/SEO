@@ -6,7 +6,9 @@ Claude SEO follows Anthropic's official Claude Code skill specification with a m
 
 ## Directory Structure
 
-The plugin ships 25 sub-skills (21 core + 1 orchestrator + 1 framework integration + 2 extension mirrors) and 18 sub-agents (15 core + 1 framework integration + 2 extension mirrors).
+The plugin ships 32 sub-skills (28 core + 1 orchestrator + 1 framework integration + 2 extension mirrors) and 25 sub-agents (22 core + 1 framework integration + 2 extension mirrors).
+
+Seven of the core skills and their agents (`seo-mobile`, `seo-video`, `seo-voice`, `seo-penalty`, `seo-competitive`, `seo-optimizer`, `seo-link-building` / `seo-link-builder`) are local additions to this repository rather than upstream components. See [NOTICE](../NOTICE).
 
 ```
 ~/.claude/plugins/.../claude-seo/
@@ -37,6 +39,13 @@ The plugin ships 25 sub-skills (21 core + 1 orchestrator + 1 framework integrati
 │   ├── seo-competitor-pages/   # Competitor comparison page generation
 │   ├── seo-google/             # Google SEO APIs (GSC, PSI, CrUX, GA4)
 │   ├── seo-flow/               # FLOW framework integration (CC BY 4.0)
+│   ├── seo-mobile/             # Mobile-first parity, mobile CWV, AMP status (local)
+│   ├── seo-video/              # Video indexing eligibility, VideoObject (local)
+│   ├── seo-voice/              # Featured snippets, PAA, answer formatting (local)
+│   ├── seo-penalty/            # Manual actions, update correlation, recovery (local)
+│   ├── seo-competitive/        # SERP competitors, share of voice, gaps (local)
+│   ├── seo-optimizer/          # Term/entity coverage vs ranking corpus (local)
+│   ├── seo-link-building/      # Prospecting, outreach, anchor safety (local)
 │   ├── seo-dataforseo/         # DataForSEO MCP mirror (extension surface)
 │   └── seo-image-gen/          # Banana MCP mirror (extension surface)
 │
@@ -57,6 +66,13 @@ The plugin ships 25 sub-skills (21 core + 1 orchestrator + 1 framework integrati
     ├── seo-ecommerce.md        # Product schema, marketplace intelligence
     ├── seo-google.md           # GSC, PSI, CrUX, GA4 analyst
     ├── seo-flow.md             # FLOW framework prompt selection
+    ├── seo-mobile.md           # Mobile parity, mobile CWV, AMP status (local)
+    ├── seo-video.md            # Video eligibility, VideoObject, transcripts (local)
+    ├── seo-voice.md            # Snippet opportunities, PAA coverage (local)
+    ├── seo-penalty.md          # Traffic-loss diagnosis and recovery (local)
+    ├── seo-competitive.md      # Competitor set, share of voice, gaps (local)
+    ├── seo-optimizer.md        # Content scoring vs ranking corpus (local)
+    ├── seo-link-builder.md     # Link prospecting and outreach (local)
     ├── seo-dataforseo.md       # DataForSEO MCP mirror
     └── seo-image-gen.md        # Banana MCP mirror
 ```

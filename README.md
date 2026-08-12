@@ -1,13 +1,15 @@
 # SEO — Claude Code Skills & Plugin
 
 This repository hosts the **Claude SEO** plugin for [Claude Code](https://claude.ai/claude-code):
-**25 skills**, **18 specialist sub-agents**, ~55 bundled Python tools and **8 optional
+**32 skills**, **25 specialist sub-agents**, ~55 bundled Python tools and **8 optional
 MCP extensions** covering technical SEO, content quality (E-E-A-T), Schema.org markup,
-Core Web Vitals, sitemaps, images, local SEO, backlinks, e-commerce, international SEO
-and AI-search optimization (GEO).
+Core Web Vitals, sitemaps, images, mobile, video, voice/answer surfaces, local SEO,
+backlinks and link building, e-commerce, international SEO, competitive analysis,
+penalty recovery and AI-search optimization (GEO).
 
-The content is vendored from the open-source project
-[`AgriciDaniel/claude-seo`](https://github.com/AgriciDaniel/claude-seo) (v2.2.4, MIT).
+The core content is vendored from the open-source project
+[`AgriciDaniel/claude-seo`](https://github.com/AgriciDaniel/claude-seo) (v2.2.4, MIT),
+extended locally with 7 additional specialist skills and agents.
 See [NOTICE](NOTICE) for attribution and the exact list of local changes.
 
 ## Installation
@@ -82,6 +84,13 @@ Python packages and no PATH shims are created.
 | `/seo sxo <url>` | Search Experience Optimization, personas, user stories |
 | `/seo drift baseline\|compare\|history <url>` | Track SEO changes over time |
 | `/seo ecommerce <url>` | Product schema, marketplace intelligence |
+| `/seo mobile <url>` | Mobile SEO: content parity, mobile CWV, viewport, AMP status |
+| `/seo video <url>` | Video SEO: indexing eligibility, VideoObject, thumbnails, transcripts |
+| `/seo voice <url\|topic>` | Featured snippets, PAA coverage, answer-first formatting |
+| `/seo penalty <url>` | Traffic-loss diagnosis, update correlation, recovery plan |
+| `/seo competitive <url> [competitors]` | SERP competitors, share of voice, gap matrices |
+| `/seo optimizer <url> [keyword]` | Content scoring vs ranking corpus, rewrite plan |
+| `/seo link-building <url\|topic>` | Link acquisition, prospect qualification, outreach |
 | `/seo flow [stage] [url\|topic]` | FLOW framework prompts (Find, Leverage, Optimize, Win, Local) |
 | `/seo setup` / `/seo doctor` | Create / verify the Python runtime |
 
@@ -94,8 +103,8 @@ Full reference: [`docs/COMMANDS.md`](docs/COMMANDS.md).
 
 ```
 .claude-plugin/     plugin.json + marketplace.json (installable from this repo)
-skills/             25 skills — skills/seo is the orchestrator, the rest are sub-skills
-agents/             18 specialist sub-agents used for parallel audits
+skills/             32 skills — skills/seo is the orchestrator, the rest are sub-skills
+agents/             25 specialist sub-agents used for parallel audits
 scripts/            bundled Python tooling (fetching, rendering, GSC, schema, drift, …)
 bin/claude-seo      launcher that runs bundled scripts through the managed runtime
 hooks/              PostToolUse schema validation (plugin installs only)
@@ -118,13 +127,25 @@ Each extension adds a skill backed by an external API and installs separately fr
 Setup notes live in `extensions/<name>/docs/`. See
 [`docs/MCP-INTEGRATION.md`](docs/MCP-INTEGRATION.md) for the general pattern.
 
+## Local additions
+
+Seven specialist skills and their matching sub-agents were written for this repository
+and are not part of the upstream project:
+
+`seo-mobile` · `seo-video` · `seo-voice` · `seo-penalty` · `seo-competitive` ·
+`seo-optimizer` · `seo-link-building` (agent: `seo-link-builder`)
+
+They follow the upstream skill and agent conventions, including the audit persistence
+contract, and are registered in the orchestrator and audit delegation lists.
+
 ## Keeping up to date
 
 The vendored version and upstream commit are recorded in [NOTICE](NOTICE). To pull
 newer upstream releases, re-copy `skills/`, `agents/`, `scripts/`, `hooks/`, `schema/`,
 `data/`, `pdf/`, `bin/`, `extensions/`, `docs/` and `.claude-plugin/plugin.json` from
 [`AgriciDaniel/claude-seo`](https://github.com/AgriciDaniel/claude-seo), keep the local
-changes listed in NOTICE, and update the recorded version and commit.
+changes listed in NOTICE — including the seven locally added skills and agents above —
+and update the recorded version and commit.
 
 ## License
 

@@ -1,0 +1,5 @@
+MIT License - see repository root LICENSE file for complete terms.
+
+Original skill added in this repository.
+Copyright (c) 2026 ChrisTheKey
+https://github.com/ChrisTheKey/SEO

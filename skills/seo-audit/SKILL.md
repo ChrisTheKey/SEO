@@ -1,6 +1,6 @@
 ---
 name: seo-audit
-description: "Full website SEO audit with parallel subagent delegation. Crawls up to 500 pages, detects business type, delegates to up to 15 specialists (8 always + 7 conditional), generates health score. Use when user says audit, full SEO check, analyze my site, or website health check."
+description: "Full website SEO audit with parallel subagent delegation. Crawls up to 500 pages, detects business type, delegates to up to 22 specialists (9 always + 13 conditional), generates health score. Use when user says audit, full SEO check, analyze my site, or website health check."
 user-invocable: true
 argument-hint: "[url]"
 license: MIT
@@ -33,6 +33,13 @@ metadata:
    - `seo-sxo` -- Search experience analysis: page-type mismatch, user stories, persona scoring (always include in full audits)
    - `seo-drift` -- Drift analysis: compare against stored baseline (spawn when drift baseline exists for the URL via `claude-seo run drift_history.py <url>`)
    - `seo-ecommerce` -- Product schema, marketplace intelligence (spawn when E-commerce industry detected)
+   - `seo-mobile` -- Mobile/desktop content parity, mobile CWV, viewport, tap targets, intrusive interstitials, AMP status (always include in full audits)
+   - `seo-video` -- Video indexing eligibility, VideoObject schema, thumbnails, transcripts, video sitemap coverage (spawn when video content is detected on key pages)
+   - `seo-voice` -- Featured snippet opportunities, PAA coverage, answer-first formatting (spawn when question/conversational queries are a meaningful share of the query set)
+   - `seo-penalty` -- Manual action check, update correlation, recovery plan (spawn when the user reports an unexplained traffic or ranking decline, or GSC data shows one)
+   - `seo-competitive` -- SERP competitor set, share of voice, keyword/content/SERP-feature/backlink gaps (spawn when competitors are supplied or contested commercial queries are detected)
+   - `seo-optimizer` -- Term and entity coverage against the ranking corpus, rewrite plan (spawn when a specific target query or priority page is in scope)
+   - `seo-link-builder` -- Linkable asset assessment, prospect qualification, outreach plan (spawn when link acquisition is in scope or `seo-competitive` reports a backlink gap)
 5. **Score** -- aggregate into SEO Health Score (0-100)
 6. **Persist audit artifacts** -- write all outputs under `{domain}-audit/`
 7. **Report** -- generate prioritized action plan and optional PDF/HTML report
@@ -53,7 +60,7 @@ Delay between requests: 1 second
 - `{domain}-audit/FULL-AUDIT-REPORT.md`: Comprehensive findings
 - `{domain}-audit/ACTION-PLAN.md`: Prioritized recommendations (Critical > High > Medium > Low)
 - `{domain}-audit/audit-data.json`: Structured audit envelope for report generation
-- `{domain}-audit/findings/*.md`: Per-category specialist findings (`technical.md`, `content.md`, `schema.md`, `performance.md`, `visual.md`, etc.)
+- `{domain}-audit/findings/*.md`: Per-category specialist findings (`technical.md`, `content.md`, `schema.md`, `performance.md`, `visual.md`, `mobile.md`, `video.md`, `voice.md`, `penalty.md`, `competitive.md`, `content-optimization.md`, `link-building.md`, etc.)
 - `{domain}-audit/screenshots/`: Desktop + mobile captures (if Playwright available)
 - **PDF Report** (recommended): Generate a professional A4 PDF using `claude-seo run google_report.py --type full --data {domain}-audit/audit-data.json --domain <domain> --output-dir {domain}-audit/`. This produces a white-cover enterprise report with TOC, executive summary, charts (Lighthouse gauges, query bars, index donut), metric cards, threshold tables, prioritized recommendations with effort estimates, and implementation roadmap. Always offer PDF generation after completing an audit.
 

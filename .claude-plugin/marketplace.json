@@ -6,13 +6,13 @@
     "url": "https://github.com/ChrisTheKey/SEO"
   },
   "metadata": {
-    "description": "Comprehensive SEO analysis plugin for Claude Code, vendored from AgriciDaniel/claude-seo v2.2.4 (MIT). 25 sub-skills and 18 sub-agents, plus 8 optional MCP extensions (DataForSEO, Firecrawl, Banana, Ahrefs, SE Ranking, Profound, Bing Webmaster, Unlighthouse)."
+    "description": "Comprehensive SEO analysis plugin for Claude Code, vendored from AgriciDaniel/claude-seo v2.2.4 (MIT) and extended locally. 32 sub-skills and 25 sub-agents, plus 8 optional MCP extensions (DataForSEO, Firecrawl, Banana, Ahrefs, SE Ranking, Profound, Bing Webmaster, Unlighthouse)."
   },
   "plugins": [
     {
       "name": "claude-seo",
       "source": "./",
-      "description": "Comprehensive SEO analysis plugin for Claude Code. 25 sub-skills and 18 sub-agents, plus 8 optional MCP extensions. v2.2.4 adds a managed cross-platform runtime and safe sitemap discovery, and repairs GSC pagination, Bing endpoints, extension paths, Windows portability, SPA rendering, JSON-LD extraction, and DataForSEO permissions.",
+      "description": "Comprehensive SEO analysis plugin for Claude Code. 32 sub-skills and 25 sub-agents, plus 8 optional MCP extensions. Adds locally authored mobile, video, voice, penalty recovery, competitive analysis, content optimizer and link building specialists on top of upstream v2.2.4.",
       "author": {
         "name": "AgriciDaniel",
         "url": "https://github.com/AgriciDaniel"
@@ -56,7 +56,26 @@
         "headless-rendering",
         "ssrf-safe-fetchers",
         "ai-citation-optimization",
-        "synthesis-framework"
+        "synthesis-framework",
+        "mobile-seo",
+        "mobile-first",
+        "video-seo",
+        "videoobject",
+        "transcripts",
+        "voice-search",
+        "featured-snippets",
+        "people-also-ask",
+        "penalty-recovery",
+        "manual-actions",
+        "algorithm-updates",
+        "competitive-analysis",
+        "share-of-voice",
+        "keyword-gap",
+        "content-optimization",
+        "entity-coverage",
+        "link-building",
+        "outreach",
+        "broken-link-building"
       ]
     }
   ]
