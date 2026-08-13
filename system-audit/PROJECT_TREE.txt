@@ -1,0 +1,418 @@
+SEO — bereinigte Projektstruktur
+Repository: ChrisTheKey/SEO   Branch: claude/system-audit-analysis-7n47tn
+Stand: 2026-08-13
+Ausgeschlossen: .git, node_modules, __pycache__, venv/.venv, dist, build, Caches, system-audit/
+
+├── .claude-plugin/
+│   ├── marketplace.json   (2,054 B)
+│   └── plugin.json   (1,495 B)
+├── agents/
+│   ├── seo-backlinks.md   (6,826 B)
+│   ├── seo-cluster.md   (3,629 B)
+│   ├── seo-content.md   (3,846 B)
+│   ├── seo-dataforseo.md   (1,749 B)
+│   ├── seo-drift.md   (2,905 B)
+│   ├── seo-ecommerce.md   (3,625 B)
+│   ├── seo-flow.md   (2,315 B)
+│   ├── seo-geo.md   (3,576 B)
+│   ├── seo-google.md   (3,577 B)
+│   ├── seo-image-gen.md   (2,390 B)
+│   ├── seo-local.md   (5,137 B)
+│   ├── seo-maps.md   (4,604 B)
+│   ├── seo-performance.md   (4,476 B)
+│   ├── seo-schema.md   (3,952 B)
+│   ├── seo-sitemap.md   (2,694 B)
+│   ├── seo-sxo.md   (4,910 B)
+│   ├── seo-technical.md   (3,301 B)
+│   └── seo-visual.md   (2,279 B)
+├── bin/
+│   └── claude-seo   (1,558 B)
+├── data/
+│   └── google-updates.json   (12,765 B)
+├── docs/
+│   ├── ARCHITECTURE.md   (14,452 B)
+│   ├── COMMANDS.md   (23,469 B)
+│   ├── INSTALLATION.md   (4,264 B)
+│   ├── MCP-INTEGRATION.md   (4,928 B)
+│   ├── MIGRATION-v1-to-v2.md   (9,060 B)
+│   ├── TROUBLESHOOTING.md   (4,920 B)
+│   └── WORKFLOW-public-private.md   (6,320 B)
+├── extensions/
+│   ├── ahrefs/
+│   │   ├── docs/
+│   │   │   └── AHREFS-SETUP.md   (2,380 B)
+│   │   ├── skills/
+│   │   │   └── seo-ahrefs/
+│   │   │       └── SKILL.md   (2,409 B)
+│   │   ├── install.ps1   (1,989 B)
+│   │   ├── install.sh   (3,058 B)
+│   │   └── uninstall.sh   (909 B)
+│   ├── banana/
+│   │   ├── agents/
+│   │   │   └── seo-image-gen.md   (2,363 B)
+│   │   ├── docs/
+│   │   │   └── BANANA-SETUP.md   (2,401 B)
+│   │   ├── references/
+│   │   │   ├── cost-tracking.md   (1,182 B)
+│   │   │   ├── gemini-models.md   (5,897 B)
+│   │   │   ├── mcp-tools.md   (3,823 B)
+│   │   │   ├── post-processing.md   (5,201 B)
+│   │   │   ├── presets.md   (2,250 B)
+│   │   │   ├── prompt-engineering.md   (21,407 B)
+│   │   │   └── seo-image-presets.md   (3,988 B)
+│   │   ├── scripts/
+│   │   │   ├── batch.py   (3,411 B)
+│   │   │   ├── cost_tracker.py   (7,408 B)
+│   │   │   ├── edit.py   (5,713 B)
+│   │   │   ├── generate.py   (6,584 B)
+│   │   │   ├── presets.py   (4,971 B)
+│   │   │   ├── setup_mcp.py   (4,583 B)
+│   │   │   └── validate_setup.py   (3,856 B)
+│   │   ├── skills/
+│   │   │   └── seo-image-gen/
+│   │   │       ├── LICENSE.txt   (143 B)
+│   │   │       └── SKILL.md   (8,813 B)
+│   │   ├── README.md   (3,819 B)
+│   │   ├── install.sh   (7,088 B)
+│   │   └── uninstall.sh   (1,608 B)
+│   ├── bing-webmaster/
+│   │   ├── docs/
+│   │   │   └── BING-WEBMASTER-SETUP.md   (1,861 B)
+│   │   ├── skills/
+│   │   │   └── seo-bing/
+│   │   │       └── SKILL.md   (2,149 B)
+│   │   ├── install.ps1   (1,545 B)
+│   │   ├── install.sh   (2,628 B)
+│   │   └── uninstall.sh   (808 B)
+│   ├── dataforseo/
+│   │   ├── agents/
+│   │   │   └── seo-dataforseo.md   (1,722 B)
+│   │   ├── docs/
+│   │   │   └── DATAFORSEO-SETUP.md   (2,175 B)
+│   │   ├── skills/
+│   │   │   └── seo-dataforseo/
+│   │   │       ├── references/
+│   │   │       │   ├── cost-tiers.md   (3,180 B)
+│   │   │       │   └── tool-catalog.md   (3,003 B)
+│   │   │       ├── LICENSE.txt   (143 B)
+│   │   │       └── SKILL.md   (17,043 B)
+│   │   ├── README.md   (6,243 B)
+│   │   ├── field-config.json   (6,720 B)
+│   │   ├── install.ps1   (6,847 B)
+│   │   ├── install.sh   (6,697 B)
+│   │   ├── uninstall.ps1   (2,018 B)
+│   │   └── uninstall.sh   (1,217 B)
+│   ├── firecrawl/
+│   │   ├── docs/
+│   │   │   └── FIRECRAWL-SETUP.md   (1,384 B)
+│   │   ├── skills/
+│   │   │   └── seo-firecrawl/
+│   │   │       ├── LICENSE.txt   (143 B)
+│   │   │       └── SKILL.md   (8,078 B)
+│   │   ├── README.md   (2,574 B)
+│   │   ├── install.ps1   (3,886 B)
+│   │   ├── install.sh   (5,046 B)
+│   │   ├── uninstall.ps1   (951 B)
+│   │   └── uninstall.sh   (959 B)
+│   ├── profound/
+│   │   ├── docs/
+│   │   │   └── PROFOUND-SETUP.md   (931 B)
+│   │   ├── skills/
+│   │   │   └── seo-profound/
+│   │   │       └── SKILL.md   (1,764 B)
+│   │   ├── install.ps1   (1,187 B)
+│   │   ├── install.sh   (1,873 B)
+│   │   └── uninstall.sh   (713 B)
+│   ├── seranking/
+│   │   ├── docs/
+│   │   │   └── SERANKING-SETUP.md   (1,026 B)
+│   │   ├── skills/
+│   │   │   └── seo-seranking/
+│   │   │       └── SKILL.md   (2,226 B)
+│   │   ├── install.ps1   (1,420 B)
+│   │   ├── install.sh   (2,214 B)
+│   │   └── uninstall.sh   (731 B)
+│   └── unlighthouse/
+│       ├── docs/
+│       │   └── UNLIGHTHOUSE-SETUP.md   (1,250 B)
+│       ├── skills/
+│       │   └── seo-unlighthouse/
+│       │       └── SKILL.md   (1,763 B)
+│       ├── install.ps1   (749 B)
+│       ├── install.sh   (1,418 B)
+│       └── uninstall.sh   (254 B)
+├── hooks/
+│   ├── hooks.json   (416 B)
+│   ├── run-python-hook.js   (1,726 B)
+│   └── validate-schema.py   (6,017 B)
+├── pdf/
+│   └── google-seo-reference.md   (8,240 B)
+├── schema/
+│   └── templates.json   (9,627 B)
+├── scripts/
+│   ├── agent_ux_check.py   (8,362 B)
+│   ├── analyze_visual.py   (7,322 B)
+│   ├── backlinks_auth.py   (16,478 B)
+│   ├── bing_webmaster.py   (22,277 B)
+│   ├── capture_screenshot.py   (6,560 B)
+│   ├── commoncrawl_graph.py   (16,003 B)
+│   ├── consistency_check.py   (12,754 B)
+│   ├── content_humanize.py   (7,340 B)
+│   ├── content_quality.py   (9,948 B)
+│   ├── content_verify.py   (7,285 B)
+│   ├── crux_history.py   (10,975 B)
+│   ├── dataforseo_costs.py   (16,175 B)
+│   ├── dataforseo_merchant.py   (17,092 B)
+│   ├── dataforseo_normalize.py   (15,055 B)
+│   ├── domain_history.py   (9,866 B)
+│   ├── drift_baseline.py   (13,799 B)
+│   ├── drift_compare.py   (22,825 B)
+│   ├── drift_history.py   (3,530 B)
+│   ├── drift_report.py   (11,295 B)
+│   ├── fetch_page.py   (9,653 B)
+│   ├── ga4_report.py   (17,250 B)
+│   ├── gbp_deprecation_lint.py   (4,825 B)
+│   ├── google_auth.py   (31,727 B)
+│   ├── google_report.py   (99,920 B)
+│   ├── gsc_inspect.py   (11,250 B)
+│   ├── gsc_query.py   (19,062 B)
+│   ├── indexing_notify.py   (10,532 B)
+│   ├── indexnow_submit.py   (9,007 B)
+│   ├── iptc_ai_label.py   (7,768 B)
+│   ├── keyword_planner.py   (11,014 B)
+│   ├── lcp_subparts.py   (7,423 B)
+│   ├── moz_api.py   (15,081 B)
+│   ├── nlp_analyze.py   (12,367 B)
+│   ├── pagespeed_check.py   (23,423 B)
+│   ├── parasite_risk.py   (8,763 B)
+│   ├── parse_html.py   (8,967 B)
+│   ├── portability_check.py   (7,991 B)
+│   ├── preload_check.py   (8,332 B)
+│   ├── release_sign.py   (5,759 B)
+│   ├── render_page.py   (21,384 B)
+│   ├── runtime.py   (15,450 B)
+│   ├── schema_ecommerce_validate.py   (12,134 B)
+│   ├── schema_generate.py   (12,251 B)
+│   ├── seo_updates.py   (4,875 B)
+│   ├── sitemap_discovery.py   (10,286 B)
+│   ├── sync_flow.py   (12,200 B)
+│   ├── ucp_check.py   (8,618 B)
+│   ├── unlighthouse_run.py   (5,694 B)
+│   ├── url_safety.py   (22,483 B)
+│   ├── validate_backlink_report.py   (11,935 B)
+│   ├── verify_backlinks.py   (13,160 B)
+│   ├── verify_release.py   (4,878 B)
+│   └── youtube_search.py   (12,630 B)
+├── skills/
+│   ├── seo/
+│   │   ├── references/
+│   │   │   ├── backlink-quality.md   (3,491 B)
+│   │   │   ├── cwv-thresholds.md   (7,107 B)
+│   │   │   ├── eeat-framework.md   (8,326 B)
+│   │   │   ├── free-backlink-sources.md   (5,687 B)
+│   │   │   ├── local-schema-types.md   (9,397 B)
+│   │   │   ├── local-seo-signals.md   (9,833 B)
+│   │   │   ├── maps-api-endpoints.md   (6,015 B)
+│   │   │   ├── maps-free-apis.md   (6,191 B)
+│   │   │   ├── maps-gbp-checklist.md   (6,020 B)
+│   │   │   ├── maps-geo-grid.md   (4,375 B)
+│   │   │   ├── quality-gates.md   (5,210 B)
+│   │   │   ├── schema-types.md   (7,960 B)
+│   │   │   └── thinking-framework.md   (9,512 B)
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (16,935 B)
+│   ├── seo-audit/
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (8,132 B)
+│   ├── seo-backlinks/
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (12,897 B)
+│   ├── seo-cluster/
+│   │   ├── references/
+│   │   │   ├── execution-workflow.md   (6,455 B)
+│   │   │   ├── hub-spoke-architecture.md   (6,291 B)
+│   │   │   └── serp-overlap-methodology.md   (4,514 B)
+│   │   ├── templates/
+│   │   │   └── cluster-map.html   (18,882 B)
+│   │   └── SKILL.md   (13,362 B)
+│   ├── seo-competitor-pages/
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (7,710 B)
+│   ├── seo-content/
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (10,545 B)
+│   ├── seo-content-brief/
+│   │   ├── references/
+│   │   │   ├── excluded-domains.md   (2,881 B)
+│   │   │   ├── keyword-density.md   (3,134 B)
+│   │   │   └── page-type-templates.md   (7,174 B)
+│   │   ├── LICENSE.txt   (147 B)
+│   │   └── SKILL.md   (10,540 B)
+│   ├── seo-dataforseo/
+│   │   ├── references/
+│   │   │   ├── cost-tiers.md   (3,180 B)
+│   │   │   └── tool-catalog.md   (3,003 B)
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (17,165 B)
+│   ├── seo-drift/
+│   │   ├── references/
+│   │   │   └── comparison-rules.md   (5,723 B)
+│   │   └── SKILL.md   (6,981 B)
+│   ├── seo-ecommerce/
+│   │   ├── references/
+│   │   │   ├── marketplace-endpoints.md   (3,801 B)
+│   │   │   └── ucp-universal-commerce-protocol.md   (7,336 B)
+│   │   └── SKILL.md   (13,473 B)
+│   ├── seo-flow/
+│   │   ├── references/
+│   │   │   ├── prompts/
+│   │   │   │   ├── find/
+│   │   │   │   │   ├── content-planning-for-topical-relevance-prompt.md   (2,172 B)
+│   │   │   │   │   ├── content-prioritization-prompt.md   (2,124 B)
+│   │   │   │   │   ├── keyword-research-prompt.md   (2,106 B)
+│   │   │   │   │   ├── keyword-variations-for-topical-relevance-prompt.md   (2,178 B)
+│   │   │   │   │   └── prompt-audience-avatar.md   (2,106 B)
+│   │   │   │   ├── leverage/
+│   │   │   │   │   └── backlink-competition-prompt.md   (2,130 B)
+│   │   │   │   ├── local/
+│   │   │   │   │   ├── ai-homepage-rewrite-prompt.md   (2,118 B)
+│   │   │   │   │   ├── claude-deep-research-prompt.md   (2,127 B)
+│   │   │   │   │   ├── gbp-categories-prompt.md   (2,103 B)
+│   │   │   │   │   ├── gbp-description-claude-prompt-1.md   (2,133 B)
+│   │   │   │   │   ├── gbp-description-claude-prompt-2.md   (2,133 B)
+│   │   │   │   │   ├── gbp-description-claude-prompt-3.md   (2,133 B)
+│   │   │   │   │   ├── gbp-services-prompt.md   (2,097 B)
+│   │   │   │   │   ├── prompt-generating-a-meta-description.md   (2,151 B)
+│   │   │   │   │   ├── prompt-generating-a-title-tag.md   (2,130 B)
+│   │   │   │   │   ├── prompt-rewriting-existing-homepage.md   (2,145 B)
+│   │   │   │   │   └── prompt-rewriting-existing-service-page.md   (2,160 B)
+│   │   │   │   ├── optimize/
+│   │   │   │   │   ├── ai-detector-test-follow-up-prompt.md   (2,148 B)
+│   │   │   │   │   ├── ai-supporting-pages-rewrite-prompt.md   (2,151 B)
+│   │   │   │   │   ├── basic-prompt.md   (2,085 B)
+│   │   │   │   │   ├── blog-post-outline-prompt.md   (2,121 B)
+│   │   │   │   │   ├── blog-post-writing-prompt.md   (2,121 B)
+│   │   │   │   │   ├── claude-prompt-1.md   (2,094 B)
+│   │   │   │   │   ├── claude-prompt-2.md   (2,094 B)
+│   │   │   │   │   ├── ctr-audit-prompt.md   (2,097 B)
+│   │   │   │   │   ├── follow-up-prompt-1.md   (2,103 B)
+│   │   │   │   │   ├── follow-up-prompt-2.md   (2,103 B)
+│   │   │   │   │   ├── follow-up-prompt.md   (2,097 B)
+│   │   │   │   │   ├── paa-question-rewording-prompt.md   (2,136 B)
+│   │   │   │   │   ├── prompt-core-30-content-audit.md   (2,136 B)
+│   │   │   │   │   ├── property-content-with-authority-audit-prompt.md   (2,181 B)
+│   │   │   │   │   ├── reddit-claude-prompt.md   (2,109 B)
+│   │   │   │   │   ├── schema-prompt-1.md   (2,094 B)
+│   │   │   │   │   ├── step-1-the-chatgpt-discovery-prompt.md   (2,157 B)
+│   │   │   │   │   ├── step-2-the-follow-up-qualifying-prompt.md   (2,166 B)
+│   │   │   │   │   ├── technical-audit-prompt.md   (2,115 B)
+│   │   │   │   │   ├── visibility-follow-up-prompt.md   (2,130 B)
+│   │   │   │   │   └── visiblity-prompt.md   (2,097 B)
+│   │   │   │   ├── win/
+│   │   │   │   │   ├── bofu-page-brief-generator.md   (2,240 B)
+│   │   │   │   │   ├── conversion-audit-prompt.md   (2,204 B)
+│   │   │   │   │   └── dual-surface-content-scorecard.md   (2,133 B)
+│   │   │   │   └── README.md   (4,536 B)
+│   │   │   ├── bibliography.md   (8,051 B)
+│   │   │   ├── flow-framework.md   (4,896 B)
+│   │   │   └── flow-prompts.lock   (6,165 B)
+│   │   └── SKILL.md   (5,622 B)
+│   ├── seo-geo/
+│   │   ├── references/
+│   │   │   ├── google-ai-optimization-guide.md   (6,619 B)
+│   │   │   └── llmstxt-evidence.md   (3,010 B)
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (14,735 B)
+│   ├── seo-google/
+│   │   ├── assets/
+│   │   │   └── templates/
+│   │   │       ├── cwv-audit-report.md   (1,587 B)
+│   │   │       ├── gsc-performance-report.md   (1,442 B)
+│   │   │       └── indexation-status-report.md   (1,126 B)
+│   │   ├── references/
+│   │   │   ├── auth-setup.md   (5,238 B)
+│   │   │   ├── dma-consent-mode-v2.md   (2,672 B)
+│   │   │   ├── ga4-data-api.md   (5,364 B)
+│   │   │   ├── indexing-api.md   (3,273 B)
+│   │   │   ├── keyword-planner-api.md   (2,398 B)
+│   │   │   ├── nlp-api.md   (2,333 B)
+│   │   │   ├── pagespeed-crux-api.md   (6,968 B)
+│   │   │   ├── rate-limits-quotas.md   (3,379 B)
+│   │   │   ├── search-console-api.md   (5,448 B)
+│   │   │   ├── supplementary-apis.md   (2,812 B)
+│   │   │   └── youtube-api.md   (1,595 B)
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (14,648 B)
+│   ├── seo-hreflang/
+│   │   ├── references/
+│   │   │   ├── content-parity.md   (4,129 B)
+│   │   │   ├── cultural-profiles.md   (4,942 B)
+│   │   │   ├── locale-formats.md   (3,521 B)
+│   │   │   └── machine-translation-qa.md   (3,350 B)
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (12,617 B)
+│   ├── seo-image-gen/
+│   │   ├── references/
+│   │   │   ├── cost-tracking.md   (1,201 B)
+│   │   │   ├── gemini-models.md   (7,791 B)
+│   │   │   ├── mcp-tools.md   (3,955 B)
+│   │   │   ├── post-processing.md   (5,201 B)
+│   │   │   ├── presets.md   (2,250 B)
+│   │   │   ├── prompt-engineering.md   (21,433 B)
+│   │   │   └── seo-image-presets.md   (4,163 B)
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (8,236 B)
+│   ├── seo-images/
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (16,597 B)
+│   ├── seo-local/
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (17,227 B)
+│   ├── seo-maps/
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (11,767 B)
+│   ├── seo-page/
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (4,019 B)
+│   ├── seo-plan/
+│   │   ├── assets/
+│   │   │   ├── agency.md   (4,522 B)
+│   │   │   ├── ecommerce.md   (4,940 B)
+│   │   │   ├── generic.md   (4,280 B)
+│   │   │   ├── local-service.md   (5,370 B)
+│   │   │   ├── publisher.md   (4,568 B)
+│   │   │   └── saas.md   (4,550 B)
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (4,415 B)
+│   ├── seo-programmatic/
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (9,035 B)
+│   ├── seo-schema/
+│   │   ├── references/
+│   │   │   └── deprecated-types-2024-2026.md   (5,061 B)
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (6,200 B)
+│   ├── seo-sitemap/
+│   │   ├── LICENSE.txt   (143 B)
+│   │   └── SKILL.md   (6,074 B)
+│   ├── seo-sxo/
+│   │   ├── references/
+│   │   │   ├── page-type-taxonomy.md   (7,382 B)
+│   │   │   ├── persona-scoring.md   (6,353 B)
+│   │   │   ├── user-story-framework.md   (5,694 B)
+│   │   │   └── wireframe-templates.md   (6,515 B)
+│   │   └── SKILL.md   (10,360 B)
+│   └── seo-technical/
+│       ├── references/
+│       │   └── agent-friendly-pages.md   (8,100 B)
+│       ├── LICENSE.txt   (143 B)
+│       └── SKILL.md   (13,564 B)
+├── .gitignore   (1,142 B)
+├── LICENSE   (1,069 B)
+├── NOTICE   (1,467 B)
+├── README.md   (5,730 B)
+├── install.ps1   (3,785 B)
+├── install.sh   (3,795 B)
+├── pyproject.toml   (551 B)
+├── requirements.txt   (1,558 B)
+└── uninstall.sh   (1,356 B)
